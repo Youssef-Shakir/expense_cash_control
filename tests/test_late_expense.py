@@ -111,3 +111,57 @@ class TestLateExpense(ExpenseCashCommon):
         open_session = self.env['pos.session'].create({'config_id': self.config.id, 'user_id': self.env.uid})
         with self.assertRaises(UserError):
             open_session._ecc_add_late_expense('Late', 5.0, self.category)
+
+    # the cashier did not type the counted cash at closing: the manager corrects it in the session review
+
+    def test_forgotten_counted_cash(self):
+        session = self._closed_session(100.0, 0.0)          # forgot to type the 100 in the drawer
+        self.assertAlmostEqual(session.cash_register_difference, -100.0)
+        self.assertEqual(self._cash_diffs(session).mapped('difference_type'), ['loss'])
+        balance = self._journal_balance()
+
+        wizard = self.env['ecc.session.counted.cash'].with_context(default_session_id=session.id).create({})
+        self.assertAlmostEqual(wizard.counted, 100.0, msg='proposed: the expected cash')
+        self.assertTrue(wizard.name, 'a reason is proposed when the counted cash was left at 0')
+        self.assertAlmostEqual(wizard.difference_before, -100.0)
+        self.assertAlmostEqual(wizard.difference_after, 0.0)
+        self.assertFalse(wizard.next_session_warning)
+        wizard.action_confirm()
+
+        self.assertAlmostEqual(session.cash_register_balance_end_real, 100.0)
+        self.assertAlmostEqual(session.cash_register_difference, 0.0)
+        self.assertFalse(self._cash_diffs(session), 'no false loss left to classify')
+        self.assertAlmostEqual(self._journal_balance(), balance + 100.0, msg='the drawer balance is the real cash')
+        self.assertEqual(sum(self.env['account.move.line'].search([
+            ('account_id', '=', self.loss_account.id), ('parent_state', '=', 'posted')]).mapped('balance')), 0.0)
+        self.assertIn('Counted cash corrected', session.message_ids[:1].body)
+
+    def test_typo_leaves_the_real_difference(self):
+        session = self._closed_session(100.0, 0.0)
+        diff = self._cash_diffs(session)
+        diff.category_id = self.category
+        diff.action_classify()                               # even already classified
+        correcting = diff.correcting_move_id
+        session._ecc_correct_counted_cash(90.0, 'typed 0')
+        self.assertEqual(correcting.state, 'cancel')
+        new = self._cash_diffs(session)
+        self.assertEqual((new.difference_type, new.amount, new.state), ('loss', 10.0, 'pending'))
+
+    def test_refused(self):
+        session = self._closed_session(100.0, 0.0)
+        with self.assertRaises(UserError):
+            session._ecc_correct_counted_cash(0.0)          # unchanged
+        with self.assertRaises(UserError):
+            session._ecc_correct_counted_cash(-5.0)
+        self._cash_diffs(session).category_id = self.category
+        self._cash_diffs(session).action_classify()
+        session.action_cash_review_done()
+        with self.assertRaises(UserError):
+            session._ecc_correct_counted_cash(100.0)        # reviewed: reopen the review first
+
+    def test_next_session_warning(self):
+        session = self._closed_session(100.0, 0.0)
+        following = self.env['pos.session'].create({'config_id': self.config.id, 'user_id': self.env.uid})
+        wizard = self.env['ecc.session.counted.cash'].create({'session_id': session.id, 'counted': 100.0,
+                                                               'name': 'forgot'})
+        self.assertIn(following.name, wizard.next_session_warning)

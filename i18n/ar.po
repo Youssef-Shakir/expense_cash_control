@@ -2325,12 +2325,16 @@ msgstr "حذف"
 
 #. module: expense_cash_control
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
-msgid "Remove this forgotten expense? The expected cash and the difference are corrected again."
+msgid ""
+"Remove this forgotten expense? The expected cash and the difference are "
+"corrected again."
 msgstr "حذف هذا المصروف المنسي؟ سيتم تصحيح النقد المتوقع والفرق مرة أخرى."
 
 #. module: expense_cash_control
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
-msgid "Record a cash-out the cashier paid from the drawer but forgot to enter in the POS"
+msgid ""
+"Record a cash-out the cashier paid from the drawer but forgot to enter in "
+"the POS"
 msgstr "تسجيل مبلغ صرفه الكاشير من الدرج ونسي إدخاله في نقطة البيع"
 
 #. module: expense_cash_control
@@ -2399,8 +2403,12 @@ msgstr "صرف"
 #. module: expense_cash_control
 #: code:addons/expense_cash_control/models/pos_session.py:0
 #, python-format
-msgid "Forgotten expense recorded after closing: %(name)s (%(amount)s). Difference %(before)s → %(after)s."
-msgstr "تم تسجيل مصروف منسي بعد الإغلاق: %(name)s (%(amount)s). الفرق %(before)s ← %(after)s."
+msgid ""
+"Forgotten expense recorded after closing: %(name)s (%(amount)s). Difference "
+"%(before)s → %(after)s."
+msgstr ""
+"تم تسجيل مصروف منسي بعد الإغلاق: %(name)s (%(amount)s). الفرق %(before)s ← "
+"%(after)s."
 
 #. module: expense_cash_control
 #: code:addons/expense_cash_control/models/pos_session.py:0
@@ -2411,7 +2419,9 @@ msgstr "يرجى تحديد حساب الخسارة وحساب الربح في �
 #. module: expense_cash_control
 #: code:addons/expense_cash_control/models/pos_session.py:0
 #, python-format
-msgid "Cash difference observed during the counting (%(kind)s) - corrected after closing"
+msgid ""
+"Cash difference observed during the counting (%(kind)s) - corrected after "
+"closing"
 msgstr "فرق نقدي عند العد (%(kind)s) - مصحح بعد الإغلاق"
 
 #. module: expense_cash_control
@@ -2432,8 +2442,13 @@ msgstr "تم حذف المصروف المنسي: %(name)s (%(amount)s)."
 
 #. module: expense_cash_control
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_late_expense_form
-msgid "A cash-out paid from the drawer during the session that the cashier forgot to record. The counted cash stays the same; the expected cash goes down and the cash difference is posted again."
-msgstr "مبلغ صُرف من الدرج خلال الجلسة ونسي الكاشير تسجيله. يبقى النقد المعدود كما هو؛ وينخفض النقد المتوقع ويُعاد ترحيل فرق النقد."
+msgid ""
+"A cash-out paid from the drawer during the session that the cashier forgot "
+"to record. The counted cash stays the same; the expected cash goes down and "
+"the cash difference is posted again."
+msgstr ""
+"مبلغ صُرف من الدرج خلال الجلسة ونسي الكاشير تسجيله. يبقى النقد المعدود كما "
+"هو؛ وينخفض النقد المتوقع ويُعاد ترحيل فرق النقد."
 
 #. module: expense_cash_control
 msgid "Forgotten Card Difference"
@@ -2518,3 +2533,156 @@ msgstr "دفتر الفواتير"
 #. module: expense_cash_control
 msgid "Payments"
 msgstr "الدفعات"
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
+msgid "<span class=\"o_ecc_review_label\">Card Counted</span>"
+msgstr "<span class=\"o_ecc_review_label\">المعدود على جهاز البطاقة</span>"
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_counted_cash_form
+msgid "Cash difference"
+msgstr "فرق الصندوق"
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
+#: model:ir.model,name:expense_cash_control.model_ecc_session_counted_cash
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_counted_cash_form
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
+msgid "Correct Counted Cash"
+msgstr "تصحيح النقد المعدود"
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_counted_cash__counted_before
+msgid "Counted at Closing"
+msgstr "المعدود عند الإغلاق"
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
+msgid ""
+"Counted cash corrected after closing: %(before)s → %(after)s (%(reason)s). "
+"Cash difference: %(old)s → %(new)s."
+msgstr ""
+"تم تصحيح النقد المعدود بعد الإغلاق: %(before)s ← %(after)s (%(reason)s). فرق"
+" الصندوق: %(old)s ← %(new)s."
+
+#. module: expense_cash_control
+#: model:ir.model.fields,help:expense_cash_control.field_pos_session__card_difference
+msgid ""
+"Counted minus expected on the card / bank payment methods (positive = gain)."
+msgstr "المعدود ناقص المتوقع على طرق الدفع بالبطاقة / البنك (موجب = زيادة)."
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_counted_cash__expected
+msgid "Expected Cash"
+msgstr "النقد المتوقع"
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_counted_cash__counted
+msgid "Real Counted Cash"
+msgstr "النقد المعدود الحقيقي"
+
+#. module: expense_cash_control
+#: model:ir.model.fields,help:expense_cash_control.field_cash_difference_reconciliation__payment_method_id
+msgid "The POS payment method the difference was counted on"
+msgstr "طريقة دفع نقطة البيع التي عُدّ عليها الفرق"
+
+#. module: expense_cash_control
+#: model:ir.model.fields,help:expense_cash_control.field_ecc_session_counted_cash__counted
+msgid "The cash that was really in the drawer when the session closed."
+msgstr "النقد الذي كان فعلاً في الدرج عند إغلاق الجلسة."
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
+msgid ""
+"The cashier did not type the cash really counted at closing (left at 0 or a "
+"typo): set it and the cash difference is posted again"
+msgstr ""
+"لم يكتب الكاشير النقد المعدود فعلاً عند الإغلاق (تركه صفراً أو خطأ كتابة): "
+"أدخله ويُعاد تسجيل فرق الصندوق"
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_counted_cash_form
+msgid ""
+"The cashier did not type the cash really counted at closing (left it at 0, or a typo), so the\n"
+"                    difference was recorded as a cash loss. Enter the real counted cash: the cash difference is\n"
+"                    posted again from it (none when it matches the expected cash) and the drawer balance in the\n"
+"                    books becomes the real cash."
+msgstr ""
+"لم يكتب الكاشير النقد المعدود فعلاً عند الإغلاق (تركه صفراً أو خطأ كتابة)، "
+"فسُجّل الفرق كعجز في الصندوق. أدخل النقد المعدود الحقيقي: يُعاد تسجيل فرق "
+"الصندوق منه (لا فرق إذا طابق النقد المتوقع) ويصبح رصيد الدرج في الدفاتر هو "
+"النقد الحقيقي."
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/wizard/session_counted_cash.py:0
+msgid "The cashier forgot to type the counted cash"
+msgstr "نسي الكاشير كتابة النقد المعدود"
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
+msgid "The counted cash can not be negative."
+msgstr "لا يمكن أن يكون النقد المعدود سالباً."
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
+msgid "The counted cash is already %s."
+msgstr "النقد المعدود هو %s بالفعل."
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/wizard/session_counted_cash.py:0
+msgid ""
+"The next session %(name)s opened with %(cash)s: its opening is not changed. "
+"Check its opening difference after this correction."
+msgstr ""
+"الجلسة التالية %(name)s افتُتحت بمبلغ %(cash)s: افتتاحها لا يتغير. راجع فرق "
+"افتتاحها بعد هذا التصحيح."
+
+#. module: expense_cash_control
+#: model:ir.model.fields,help:expense_cash_control.field_pos_session__card_counted_total
+msgid ""
+"What was counted on the card terminal at closing (expected + card "
+"difference)."
+msgstr "ما عُدّ على جهاز البطاقة عند الإغلاق (المتوقع + فرق البطاقة)."
+
+#. module: expense_cash_control
+#: model:ir.model.fields,help:expense_cash_control.field_ecc_session_counted_cash__name
+msgid "e.g. \"The cashier forgot to type the counted cash\"."
+msgstr "مثلاً: \"نسي الكاشير كتابة النقد المعدود\"."
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_counted_cash_form
+msgid "e.g. The cashier forgot to type the counted cash"
+msgstr "مثلاً: نسي الكاشير كتابة النقد المعدود"
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
+msgid "not counted at closing"
+msgstr "لم يُعدّ عند الإغلاق"
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
+msgid "Cash & Card Differences"
+msgstr "فروقات النقد والبطاقة"
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_late_expense_form
+msgid ""
+"A cash-out paid from the drawer during the session that the cashier forgot to record.\n"
+"                    The counted cash stays the same; the expected cash goes down and the cash difference\n"
+"                    is posted again."
+msgstr ""
+"مبلغ صُرف من الدرج خلال الجلسة ونسي الكاشير تسجيله. يبقى النقد المعدود كما "
+"هو؛ وينخفض النقد المتوقع ويُعاد ترحيل فرق النقد."
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
+msgid "difference(s) (cash or card) still need a category."
+msgstr "فرق (نقد أو بطاقة) ما زالت تحتاج إلى تصنيف."

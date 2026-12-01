@@ -19,6 +19,10 @@
                             icon="fa-plus-circle" invisible="cash_review_state != 'to_review' or not cash_journal_id"
                             groups="expense_cash_control.group_expense_manager"
                             help="Record a cash-out the cashier paid from the drawer but forgot to enter in the POS"/>
+                    <button name="action_open_counted_cash" type="object" string="Correct Counted Cash"
+                            icon="fa-calculator" invisible="cash_review_state != 'to_review' or not cash_journal_id"
+                            groups="expense_cash_control.group_expense_manager"
+                            help="The cashier did not type the cash really counted at closing (left at 0 or a typo): set it and the cash difference is posted again"/>
                     <button name="action_open_late_card_difference" type="object" string="Forgotten Card Difference"
                             icon="fa-credit-card" invisible="cash_review_state != 'to_review' or not has_card_methods"
                             groups="expense_cash_control.group_expense_manager"

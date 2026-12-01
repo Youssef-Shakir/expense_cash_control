@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0-20251106\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-17 23:16+0000\n"
-"PO-Revision-Date: 2026-10-17 23:16+0000\n"
+"POT-Creation-Date: 2026-12-01 16:50+0000\n"
+"PO-Revision-Date: 2026-12-01 16:50+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -19,6 +19,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/expense_cash_control/models/pos_cash_move.py:0
 msgid "\"%s\" was already reconciled in Accounting."
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_cash_move.py:0
+msgid "\"%s\" was collected by an owner: it cannot be split."
 msgstr ""
 
 #. module: expense_cash_control
@@ -53,8 +59,22 @@ msgstr ""
 
 #. module: expense_cash_control
 #. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
+msgid "%s is not a card / bank payment method of this session."
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
 #: code:addons/expense_cash_control/models/pos_cash_move.py:0
 msgid "%s new cash in/out to classify."
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
+msgid ""
+"): an order paid in cash was\n"
+"                            probably registered as card, or the opposite. Classify both to the same category\n"
+"                            so they cancel out."
 msgstr ""
 
 #. module: expense_cash_control
@@ -72,6 +92,16 @@ msgstr ""
 #. module: expense_cash_control
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
 msgid "<i class=\"fa fa-desktop\" title=\"Point of Sale\"/>"
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_expense_express_form
+msgid "<i class=\"fa fa-exchange me-1\" title=\"Payments\"/> Payments"
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
+msgid "<i class=\"fa fa-exchange\" title=\"Cash and card\"/>"
 msgstr ""
 
 #. module: expense_cash_control
@@ -116,6 +146,26 @@ msgid ""
 msgstr ""
 
 #. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_expense_express_form
+msgid "<span class=\"o_ecc_hero_label\">Amount Due</span>"
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
+msgid "<span class=\"o_ecc_review_label\">Card Counted</span>"
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
+msgid "<span class=\"o_ecc_review_label\">Card Difference</span>"
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
+msgid "<span class=\"o_ecc_review_label\">Card Expected</span>"
+msgstr ""
+
+#. module: expense_cash_control
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
 msgid "<span class=\"o_ecc_review_label\">Cash In</span>"
 msgstr ""
@@ -138,6 +188,11 @@ msgstr ""
 #. module: expense_cash_control
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
 msgid "<span class=\"o_ecc_review_label\">Expected</span>"
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
+msgid "<span class=\"o_ecc_review_label\">Net Difference (Cash + Card)</span>"
 msgstr ""
 
 #. module: expense_cash_control
@@ -175,6 +230,46 @@ msgstr ""
 #. module: expense_cash_control
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_cash_difference_reconciliation_form
 msgid "<span class=\"o_stat_text\">Original Entry</span>"
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_expense_express_form
+msgid ""
+"<span class=\"text-muted small\" invisible=\"payment_mode != 'paid'\">\n"
+"                            The money already left the cash box or bank account.</span>\n"
+"                        <span class=\"text-muted small\" invisible=\"payment_mode != 'to_pay'\">\n"
+"                            A vendor bill to pay later: pay it here, or apply the vendor's open payments below.</span>"
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
+msgid ""
+"A card difference not entered at closing, e.g. an order paid by card but "
+"rung up as cash"
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_card_difference_form
+msgid ""
+"A card difference the cashier did not enter at closing. Example: an order paid by card but\n"
+"                    rung up as cash: the drawer is short and the card terminal got more. It is added to the\n"
+"                    session's differences; classify both with the same category and they cancel out."
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_late_expense_form
+msgid ""
+"A cash-out paid from the drawer during the session that the cashier forgot to record.\n"
+"                    The counted cash stays the same; the expected cash goes down and the cash difference\n"
+"                    is posted again."
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,help:expense_cash_control.field_pos_cash_move__late_entry
+msgid ""
+"A cash-out the cashier forgot to record, added from the session review. It "
+"lowered the expected cash and the cash difference of the session was posted "
+"again."
 msgstr ""
 
 #. module: expense_cash_control
@@ -243,6 +338,16 @@ msgid "Add notes..."
 msgstr ""
 
 #. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_pos_cash_move__late_entry_by_id
+msgid "Added By"
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
+msgid "After Closing"
+msgstr ""
+
+#. module: expense_cash_control
 #: model:ir.ui.menu,name:expense_cash_control.menu_expense_express_all
 msgid "All Expenses"
 msgstr ""
@@ -254,6 +359,10 @@ msgstr ""
 
 #. module: expense_cash_control
 #: model:ir.model.fields,field_description:expense_cash_control.field_cash_difference_reconciliation__amount
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_cash_move_split_line__amount
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_expense_line__amount
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_card_difference__amount
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_late_expense__amount
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_express__amount
 #: model:ir.model.fields,field_description:expense_cash_control.field_pos_cash_move__amount_abs
 msgid "Amount"
@@ -267,6 +376,11 @@ msgstr ""
 #. module: expense_cash_control
 #: model:ir.model.fields,help:expense_cash_control.field_cash_difference_reconciliation__amount
 msgid "Amount of the cash difference (always positive)"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_cash_move_split__amount
+msgid "Amount to Split"
 msgstr ""
 
 #. module: expense_cash_control
@@ -330,6 +444,26 @@ msgid "Bill / Invoice"
 msgstr ""
 
 #. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_expense_express__bill_has_outstanding
+msgid "Bill Has Outstanding"
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_expense_express_form
+msgid "Bill Journal"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_expense_express__bill_outstanding_widget
+msgid "Bill Outstanding Widget"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_expense_express__bill_payments_widget
+msgid "Bill Payments Widget"
+msgstr ""
+
+#. module: expense_cash_control
 #. odoo-javascript
 #: code:addons/expense_cash_control/static/src/dashboard/dashboard.xml:0
 #: model:ir.actions.act_window,name:expense_cash_control.action_expense_bills_to_pay
@@ -338,12 +472,91 @@ msgid "Bills to Pay"
 msgstr ""
 
 #. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_cash_move_split_form
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_card_difference_form
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_counted_cash_form
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_late_expense_form
+msgid "Cancel"
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_card_difference_form
+msgid "Card"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields.selection,name:expense_cash_control.selection__cash_difference_reconciliation__source__card
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_cash_difference_reconciliation_search
+msgid "Card / Bank"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_card_difference__payment_method_id
+msgid "Card / Bank Method"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,help:expense_cash_control.field_pos_session__card_expected_total
+msgid "Card / bank payments registered in the POS during the session."
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_pos_session__card_counted_total
+msgid "Card Counted"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_pos_session__card_difference
+msgid "Card Difference"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_card_difference__card_after
+msgid "Card Difference After"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_card_difference__card_before
+msgid "Card Difference Now"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_pos_session__card_expected_total
+msgid "Card Expected"
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
+msgid "Card difference %(method)s: %(reason)s (%(session)s)"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields.selection,name:expense_cash_control.selection__cash_difference_reconciliation__source__cash
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_cash_difference_reconciliation_search
+msgid "Cash"
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_cash_move.py:0
+msgid "Cash %(kind)s \"%(name)s\" (%(amount)s) split in %(count)s: %(parts)s."
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
+msgid "Cash & Card Differences"
+msgstr ""
+
+#. module: expense_cash_control
 #: model:ir.model,name:expense_cash_control.model_ecc_cash_classification_mixin
 msgid "Cash Classification (category or partner)"
 msgstr ""
 
 #. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_card_difference__cash_difference
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_cash_difference_reconciliation_form
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_list
 msgid "Cash Difference"
 msgstr ""
 
@@ -358,7 +571,6 @@ msgstr ""
 #: model:ir.ui.menu,name:expense_cash_control.menu_cash_difference_dashboard
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_cash_difference_reconciliation_list
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_cash_difference_reconciliation_search
-#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
 msgid "Cash Differences"
 msgstr ""
 
@@ -370,7 +582,6 @@ msgid "Cash Direction"
 msgstr ""
 
 #. module: expense_cash_control
-#: model:ir.model.fields.selection,name:expense_cash_control.selection__cash_difference_reconciliation__difference_type__gain
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_cash_difference_reconciliation_search
 msgid "Cash Gain"
 msgstr ""
@@ -396,6 +607,7 @@ msgstr ""
 
 #. module: expense_cash_control
 #: model:ir.actions.act_window,name:expense_cash_control.action_pos_cash_move
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_cash_move_split__cash_move_id
 #: model:ir.ui.menu,name:expense_cash_control.menu_pos_cash_move
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
 msgid "Cash In / Out"
@@ -430,7 +642,6 @@ msgid "Cash Journal"
 msgstr ""
 
 #. module: expense_cash_control
-#: model:ir.model.fields.selection,name:expense_cash_control.selection__cash_difference_reconciliation__difference_type__loss
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_cash_difference_reconciliation_search
 msgid "Cash Loss"
 msgstr ""
@@ -456,6 +667,26 @@ msgid "Cash Review"
 msgstr ""
 
 #. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_counted_cash_form
+msgid "Cash difference"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,help:expense_cash_control.field_pos_session__total_difference
+msgid ""
+"Cash difference + card difference. When an order paid in cash is registered "
+"as card (or the opposite) the two differences cancel out here."
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
+msgid ""
+"Cash difference observed during the counting (%(kind)s) - corrected after "
+"closing"
+msgstr ""
+
+#. module: expense_cash_control
 #. odoo-python
 #: code:addons/expense_cash_control/models/cash_difference_reconciliation.py:0
 msgid "Cash difference successfully reclassified to \"%s\"."
@@ -465,6 +696,14 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/expense_cash_control/static/src/dashboard/dashboard.xml:0
 msgid "Cash differences to classify"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,help:expense_cash_control.field_cash_difference_reconciliation__source
+msgid ""
+"Cash: counted cash drawer difference. Card / Bank: difference between the "
+"card payments registered in the POS and the amount counted on the card "
+"terminal at closing."
 msgstr ""
 
 #. module: expense_cash_control
@@ -497,9 +736,13 @@ msgstr ""
 #. module: expense_cash_control
 #. odoo-javascript
 #: code:addons/expense_cash_control/static/src/pos/cash_move_popup.xml:0
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_cash_move_split_line__category_id
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_expense_line__category_id
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_late_expense__category_id
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_express__category_id
 #: model:ir.model.fields,field_description:expense_cash_control.field_pos_cash_move__category_id
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_cash_difference_reconciliation_search
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_expense_line_search
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_expense_express_search
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_cash_move_search
 msgid "Category"
@@ -591,6 +834,12 @@ msgid "Classify Selected"
 msgstr ""
 
 #. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_cash_move_split_form
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_late_expense_form
+msgid "Classify later..."
+msgstr ""
+
+#. module: expense_cash_control
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_list
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_search
 msgid "Closed On"
@@ -628,6 +877,12 @@ msgstr ""
 
 #. module: expense_cash_control
 #: model:ir.model.fields,field_description:expense_cash_control.field_cash_difference_reconciliation__company_id
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_cash_move_split__company_id
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_cash_move_split_line__company_id
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_expense_line__company_id
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_card_difference__company_id
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_counted_cash__company_id
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_late_expense__company_id
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_category__company_id
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_express__company_id
 #: model:ir.model.fields,field_description:expense_cash_control.field_pos_cash_move__company_id
@@ -652,9 +907,42 @@ msgstr ""
 
 #. module: expense_cash_control
 #. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
+#: model:ir.model,name:expense_cash_control.model_ecc_session_counted_cash
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_counted_cash_form
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
+msgid "Correct Counted Cash"
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
 #: code:addons/expense_cash_control/models/cash_difference_reconciliation.py:0
 #: model:ir.model.fields,field_description:expense_cash_control.field_cash_difference_reconciliation__correcting_move_id
 msgid "Correcting Entry"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_late_expense__counted
+msgid "Counted"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_counted_cash__counted_before
+msgid "Counted at Closing"
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
+msgid ""
+"Counted cash corrected after closing: %(before)s → %(after)s (%(reason)s). "
+"Cash difference: %(old)s → %(new)s."
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,help:expense_cash_control.field_pos_session__card_difference
+msgid ""
+"Counted minus expected on the card / bank payment methods (positive = gain)."
 msgstr ""
 
 #. module: expense_cash_control
@@ -664,6 +952,11 @@ msgstr ""
 
 #. module: expense_cash_control
 #: model:ir.model.fields,field_description:expense_cash_control.field_cash_difference_reconciliation__create_uid
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_cash_move_split__create_uid
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_cash_move_split_line__create_uid
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_card_difference__create_uid
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_counted_cash__create_uid
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_late_expense__create_uid
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_category__create_uid
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_express__create_uid
 #: model:ir.model.fields,field_description:expense_cash_control.field_pos_cash_move__create_uid
@@ -672,6 +965,11 @@ msgstr ""
 
 #. module: expense_cash_control
 #: model:ir.model.fields,field_description:expense_cash_control.field_cash_difference_reconciliation__create_date
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_cash_move_split__create_date
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_cash_move_split_line__create_date
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_card_difference__create_date
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_counted_cash__create_date
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_late_expense__create_date
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_category__create_date
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_express__create_date
 #: model:ir.model.fields,field_description:expense_cash_control.field_pos_cash_move__create_date
@@ -680,6 +978,12 @@ msgstr ""
 
 #. module: expense_cash_control
 #: model:ir.model.fields,field_description:expense_cash_control.field_cash_difference_reconciliation__currency_id
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_cash_move_split__currency_id
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_cash_move_split_line__currency_id
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_expense_line__currency_id
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_card_difference__currency_id
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_counted_cash__currency_id
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_late_expense__currency_id
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_category__currency_id
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_express__currency_id
 #: model:ir.model.fields,field_description:expense_cash_control.field_pos_cash_move__currency_id
@@ -688,9 +992,11 @@ msgstr ""
 
 #. module: expense_cash_control
 #: model:ir.model.fields,field_description:expense_cash_control.field_cash_difference_reconciliation__date
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_expense_line__date
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_express__date
 #: model:ir.model.fields,field_description:expense_cash_control.field_pos_cash_move__date
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_cash_difference_reconciliation_search
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_expense_line_search
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_expense_express_search
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_cash_move_search
 msgid "Date"
@@ -708,6 +1014,8 @@ msgid "Day"
 msgstr ""
 
 #. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_cash_move_split_line__name
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_expense_line__name
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_express__name
 msgid "Description"
 msgstr ""
@@ -724,13 +1032,38 @@ msgid "Developed by"
 msgstr ""
 
 #. module: expense_cash_control
-#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_list
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_counted_cash_form
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_late_expense_form
 msgid "Difference"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_counted_cash__difference_after
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_late_expense__difference_after
+msgid "Difference After"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_counted_cash__difference_before
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_late_expense__difference_before
+msgid "Difference Now"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,help:expense_cash_control.field_ecc_session_card_difference__cash_difference
+msgid ""
+"Difference between the theoretical closing balance and the real closing "
+"balance."
 msgstr ""
 
 #. module: expense_cash_control
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_list
 msgid "Differences"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_pos_session__differences_offset
+msgid "Differences Offset"
 msgstr ""
 
 #. module: expense_cash_control
@@ -747,6 +1080,12 @@ msgstr ""
 
 #. module: expense_cash_control
 #: model:ir.model.fields,field_description:expense_cash_control.field_cash_difference_reconciliation__display_name
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_cash_move_split__display_name
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_cash_move_split_line__display_name
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_expense_line__display_name
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_card_difference__display_name
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_counted_cash__display_name
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_late_expense__display_name
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_category__display_name
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_express__display_name
 #: model:ir.model.fields,field_description:expense_cash_control.field_pos_cash_move__display_name
@@ -754,6 +1093,7 @@ msgid "Display Name"
 msgstr ""
 
 #. module: expense_cash_control
+#: model:ir.model.fields.selection,name:expense_cash_control.selection__ecc_expense_line__state__draft
 #: model:ir.model.fields.selection,name:expense_cash_control.selection__expense_express__state__draft
 msgid "Draft"
 msgstr ""
@@ -769,7 +1109,35 @@ msgid "Every POS session with a cash drawer appears here when it is closed."
 msgstr ""
 
 #. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_cash_move.py:0
+msgid "Every part needs a positive amount."
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_late_expense_form
+msgid "Expected"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_late_expense__expected_after
+msgid "Expected After"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_counted_cash__expected
+msgid "Expected Cash"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_late_expense__expected_before
+msgid "Expected Now"
+msgstr ""
+
+#. module: expense_cash_control
 #: model:ir.model,name:expense_cash_control.model_expense_express
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_expense_line__expense_id
+#: model:ir.model.fields.selection,name:expense_cash_control.selection__ecc_expense_line__source__expense
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_expense_express_form
 msgid "Expense"
 msgstr ""
@@ -805,6 +1173,9 @@ msgstr ""
 #: model:ir.actions.act_window,name:expense_cash_control.action_expense_express
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_category__expense_count
 #: model:ir.ui.menu,name:expense_cash_control.menu_expense_section
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_expense_line_graph
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_expense_line_pivot
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_expense_line_search
 msgid "Expenses"
 msgstr ""
 
@@ -826,8 +1197,19 @@ msgid "Expenses & Cash Control Dashboard"
 msgstr ""
 
 #. module: expense_cash_control
+#: model:ir.actions.act_window,name:expense_cash_control.action_ecc_expense_line
+#: model:ir.ui.menu,name:expense_cash_control.menu_ecc_expense_line
+msgid "Expenses & Cash-Outs"
+msgstr ""
+
+#. module: expense_cash_control
 #: model:ir.actions.server,name:expense_cash_control.ir_cron_sync_pos_cash_ir_actions_server
 msgid "Expenses & Cash: collect POS cash in/out and differences"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model,name:expense_cash_control.model_ecc_expense_line
+msgid "Expenses and POS Cash-Outs"
 msgstr ""
 
 #. module: expense_cash_control
@@ -858,8 +1240,63 @@ msgstr ""
 
 #. module: expense_cash_control
 #. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
+#: model:ir.model,name:expense_cash_control.model_ecc_session_card_difference
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_card_difference_form
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
+msgid "Forgotten Card Difference"
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_late_expense_form
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
+msgid "Forgotten Expense"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model,name:expense_cash_control.model_ecc_session_late_expense
+msgid "Forgotten Expense (after closing)"
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
+msgid ""
+"Forgotten card difference recorded: %(method)s %(sign)s%(amount)s "
+"(%(reason)s)."
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
+msgid "Forgotten expense"
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
+msgid ""
+"Forgotten expense recorded after closing: %(name)s (%(amount)s). Difference "
+"%(before)s → %(after)s."
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_cash_move.py:0
+msgid "Forgotten expense removed: %(name)s (%(amount)s)."
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
 #: code:addons/expense_cash_control/models/cash_difference_reconciliation.py:0
 msgid "Found: %s. Ready for classification."
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields.selection,name:expense_cash_control.selection__cash_difference_reconciliation__difference_type__gain
+msgid "Gain"
 msgstr ""
 
 #. module: expense_cash_control
@@ -871,10 +1308,16 @@ msgstr ""
 
 #. module: expense_cash_control
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_cash_difference_reconciliation_search
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_expense_line_search
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_expense_express_search
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_cash_move_search
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_search
 msgid "Group By"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_pos_session__has_card_methods
+msgid "Has Card Methods"
 msgstr ""
 
 #. module: expense_cash_control
@@ -892,6 +1335,12 @@ msgstr ""
 
 #. module: expense_cash_control
 #: model:ir.model.fields,field_description:expense_cash_control.field_cash_difference_reconciliation__id
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_cash_move_split__id
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_cash_move_split_line__id
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_expense_line__id
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_card_difference__id
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_counted_cash__id
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_late_expense__id
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_category__id
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_express__id
 #: model:ir.model.fields,field_description:expense_cash_control.field_pos_cash_move__id
@@ -973,12 +1422,18 @@ msgid "Journal Entry"
 msgstr ""
 
 #. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_expense_line_search
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_expense_express_search
 msgid "Last Month"
 msgstr ""
 
 #. module: expense_cash_control
 #: model:ir.model.fields,field_description:expense_cash_control.field_cash_difference_reconciliation__write_uid
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_cash_move_split__write_uid
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_cash_move_split_line__write_uid
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_card_difference__write_uid
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_counted_cash__write_uid
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_late_expense__write_uid
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_category__write_uid
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_express__write_uid
 #: model:ir.model.fields,field_description:expense_cash_control.field_pos_cash_move__write_uid
@@ -987,6 +1442,11 @@ msgstr ""
 
 #. module: expense_cash_control
 #: model:ir.model.fields,field_description:expense_cash_control.field_cash_difference_reconciliation__write_date
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_cash_move_split__write_date
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_cash_move_split_line__write_date
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_card_difference__write_date
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_counted_cash__write_date
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_late_expense__write_date
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_category__write_date
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_express__write_date
 #: model:ir.model.fields,field_description:expense_cash_control.field_pos_cash_move__write_date
@@ -994,8 +1454,20 @@ msgid "Last Updated on"
 msgstr ""
 
 #. module: expense_cash_control
+#: model:ir.model.fields,help:expense_cash_control.field_ecc_session_late_expense__category_id
+msgid ""
+"Leave empty to classify it later in the Cash In / Out tab (category or "
+"partner payment)."
+msgstr ""
+
+#. module: expense_cash_control
 #: model:ir.model.fields,help:expense_cash_control.field_expense_category__company_id
 msgid "Leave empty to share this category between companies."
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_cash_move_split__remaining
+msgid "Left to Split"
 msgstr ""
 
 #. module: expense_cash_control
@@ -1028,7 +1500,10 @@ msgstr ""
 
 #. module: expense_cash_control
 #. odoo-javascript
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
 #: code:addons/expense_cash_control/static/src/dashboard/dashboard.xml:0
+#: model:ir.model.fields.selection,name:expense_cash_control.selection__cash_difference_reconciliation__difference_type__loss
 msgid "Loss"
 msgstr ""
 
@@ -1059,6 +1534,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_express__message_ids
 #: model:ir.model.fields,field_description:expense_cash_control.field_pos_cash_move__message_ids
 msgid "Messages"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_card_difference__method_ids
+msgid "Method"
 msgstr ""
 
 #. module: expense_cash_control
@@ -1095,6 +1575,11 @@ msgstr ""
 #. module: expense_cash_control
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
 msgid "Net"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_pos_session__total_difference
+msgid "Net Difference"
 msgstr ""
 
 #. module: expense_cash_control
@@ -1136,6 +1621,11 @@ msgid "Next Activity Type"
 msgstr ""
 
 #. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_counted_cash__next_session_warning
+msgid "Next Session Warning"
+msgstr ""
+
+#. module: expense_cash_control
 #: model_terms:ir.actions.act_window,help:expense_cash_control.action_cash_difference_dashboard
 msgid "No cash differences to process"
 msgstr ""
@@ -1170,6 +1660,11 @@ msgid "No expenses this month yet."
 msgstr ""
 
 #. module: expense_cash_control
+#: model_terms:ir.actions.act_window,help:expense_cash_control.action_ecc_expense_line
+msgid "No expenses yet"
+msgstr ""
+
+#. module: expense_cash_control
 #. odoo-python
 #: code:addons/expense_cash_control/models/cash_difference_reconciliation.py:0
 msgid ""
@@ -1187,6 +1682,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/expense_cash_control/models/pos_cash_move.py:0
 msgid "No new cash in/out found. Everything is up to date."
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_expense_express_form
+msgid ""
+"No payment yet. Use Register Payment, or apply an open payment of the vendor"
+" when there is one."
 msgstr ""
 
 #. module: expense_cash_control
@@ -1224,6 +1726,12 @@ msgid "Nothing recorded yet. Click"
 msgstr ""
 
 #. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/expense_line.py:0
+msgid "Nothing to open."
+msgstr ""
+
+#. module: expense_cash_control
 #: model_terms:ir.actions.act_window,help:expense_cash_control.action_expense_bills_to_pay
 msgid "Nothing waiting for payment"
 msgstr ""
@@ -1257,9 +1765,32 @@ msgid "Number of messages with delivery error"
 msgstr ""
 
 #. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_cash_move_split_form
+msgid ""
+"One cash-out that holds several things: one line per thing. The parts must add up to the amount;\n"
+"                    the cash of the session does not change. Choose a category now or classify the parts later."
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_cash_move.py:0
+msgid "Only cash-outs recorded after closing can be removed here."
+msgstr ""
+
+#. module: expense_cash_control
 #. odoo-python
 #: code:addons/expense_cash_control/models/expense_express.py:0
 msgid "Only expenses to pay later have a bill to pay."
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_expense_line_list
+msgid "Open"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,help:expense_cash_control.field_ecc_session_counted_cash__expected
+msgid "Opening balance summed to all cash transactions."
 msgstr ""
 
 #. module: expense_cash_control
@@ -1353,7 +1884,19 @@ msgid "POS Cash In/Out"
 msgstr ""
 
 #. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_expense_line__cash_move_id
+#: model:ir.model.fields.selection,name:expense_cash_control.selection__ecc_expense_line__source__pos
+msgid "POS Cash-Out"
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_expense_line_search
+msgid "POS Cash-Outs"
+msgstr ""
+
+#. module: expense_cash_control
 #: model:ir.model.fields,field_description:expense_cash_control.field_cash_difference_reconciliation__session_id
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_expense_line__session_id
 #: model:ir.model.fields,field_description:expense_cash_control.field_pos_cash_move__session_id
 msgid "POS Session"
 msgstr ""
@@ -1371,7 +1914,14 @@ msgid "Paid"
 msgstr ""
 
 #. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_expense_express_form
+msgid "Paid From"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields.selection,name:expense_cash_control.selection__ecc_expense_line__payment_mode__paid
 #: model:ir.model.fields.selection,name:expense_cash_control.selection__expense_express__payment_mode__paid
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_expense_line_search
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_expense_express_search
 msgid "Paid Now"
 msgstr ""
@@ -1388,6 +1938,11 @@ msgstr ""
 msgid ""
 "Paid now from the cash box or bank, or to pay later as a vendor bill. Attach"
 " the receipt photo."
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model,name:expense_cash_control.model_ecc_cash_move_split_line
+msgid "Part of a split Cash In / Out"
 msgstr ""
 
 #. module: expense_cash_control
@@ -1426,6 +1981,11 @@ msgid "Partner Payments"
 msgstr ""
 
 #. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_cash_move_split__line_ids
+msgid "Parts"
+msgstr ""
+
+#. module: expense_cash_control
 #: model:ir.model.fields,help:expense_cash_control.field_cash_difference_reconciliation__partner_account_id
 #: model:ir.model.fields,help:expense_cash_control.field_ecc_cash_classification_mixin__partner_account_id
 #: model:ir.model.fields,help:expense_cash_control.field_pos_cash_move__partner_account_id
@@ -1434,15 +1994,27 @@ msgid ""
 msgstr ""
 
 #. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_expense_line__payment_mode
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_express__payment_mode
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_expense_express_form
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_expense_express_search
 msgid "Payment"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_cash_difference_reconciliation__payment_method_id
+msgid "Payment Method"
 msgstr ""
 
 #. module: expense_cash_control
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_express__payment_state
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_expense_express_search
 msgid "Payment Status"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,help:expense_cash_control.field_expense_express__bill_payments_widget
+msgid "Payments already reconciled with the bill (as on the vendor bill)."
 msgstr ""
 
 #. module: expense_cash_control
@@ -1476,6 +2048,12 @@ msgstr ""
 
 #. module: expense_cash_control
 #. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
+msgid "Please define a Loss and a Profit Account on the %s journal."
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
 #: code:addons/expense_cash_control/models/expense_express.py:0
 msgid ""
 "Please select the vendor for \"%s\": an expense to pay later is recorded as "
@@ -1490,8 +2068,10 @@ msgstr ""
 
 #. module: expense_cash_control
 #: model:ir.model.fields,field_description:expense_cash_control.field_cash_difference_reconciliation__config_id
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_expense_line__config_id
 #: model:ir.model.fields,field_description:expense_cash_control.field_pos_cash_move__config_id
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_cash_difference_reconciliation_search
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_expense_line_search
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_expense_category_form
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_search
 msgid "Point of Sale"
@@ -1518,13 +2098,29 @@ msgid "Post"
 msgstr ""
 
 #. module: expense_cash_control
+#: model:ir.model.fields.selection,name:expense_cash_control.selection__ecc_expense_line__state__posted
 #: model:ir.model.fields.selection,name:expense_cash_control.selection__expense_express__state__posted
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_expense_line_search
 msgid "Posted"
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
+msgid "Profit"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_counted_cash__counted
+msgid "Real Counted Cash"
 msgstr ""
 
 #. module: expense_cash_control
 #. odoo-javascript
 #: code:addons/expense_cash_control/static/src/pos/cash_move_popup.xml:0
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_card_difference__name
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_counted_cash__name
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_late_expense__name
 #: model:ir.model.fields,field_description:expense_cash_control.field_pos_cash_move__name
 msgid "Reason"
 msgstr ""
@@ -1572,6 +2168,23 @@ msgid "Reconcile later"
 msgstr ""
 
 #. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_card_difference_form
+msgid "Record Card Difference"
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_late_expense_form
+msgid "Record Expense"
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
+msgid ""
+"Record a cash-out the cashier paid from the drawer but forgot to enter in "
+"the POS"
+msgstr ""
+
+#. module: expense_cash_control
 #: model:res.groups,comment:expense_cash_control.group_expense_user
 msgid "Record expenses and bills, attach receipts."
 msgstr ""
@@ -1587,9 +2200,23 @@ msgid "Record your first expense!"
 msgstr ""
 
 #. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_pos_cash_move__late_entry
+msgid "Recorded After Closing"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_expense_line__user_id
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_express__user_id
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_expense_line_search
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_expense_express_search
 msgid "Recorded By"
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.actions.act_window,help:expense_cash_control.action_ecc_expense_line
+msgid ""
+"Recorded expenses and the POS cash-outs classified to an expense category, in one list.\n"
+"               A cash-out is already booked by its own journal entry: it is shown here, never recorded twice."
 msgstr ""
 
 #. module: expense_cash_control
@@ -1605,6 +2232,18 @@ msgstr ""
 #. module: expense_cash_control
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_expense_express_form
 msgid "Register Payment"
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
+msgid "Remove"
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
+msgid ""
+"Remove this forgotten expense? The expected cash and the difference are "
+"corrected again."
 msgstr ""
 
 #. module: expense_cash_control
@@ -1733,6 +2372,9 @@ msgid "Sequence"
 msgstr ""
 
 #. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_card_difference__session_id
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_counted_cash__session_id
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_late_expense__session_id
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_cash_move_search
 msgid "Session"
 msgstr ""
@@ -1748,7 +2390,37 @@ msgstr ""
 #. module: expense_cash_control
 #. odoo-python
 #: code:addons/expense_cash_control/models/pos_session.py:0
+msgid "Session %s has no cash drawer."
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
+msgid "Session %s is already reviewed. Reopen the review to correct it."
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_cash_move.py:0
+msgid "Session %s is already reviewed. Reopen the review to split it."
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
 msgid "Session %s is not closed yet."
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
+msgid "Session %s is not closed."
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
+msgid "Session %s is not closed: record the expense in the POS."
 msgstr ""
 
 #. module: expense_cash_control
@@ -1756,6 +2428,22 @@ msgstr ""
 #: model:ir.ui.menu,name:expense_cash_control.menu_pos_session_cash_review
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_list
 msgid "Session Reviews"
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_late_expense_form
+msgid "Session cash"
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_card_difference_form
+msgid "Session differences"
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
+msgid "Set the profit and loss accounts of the journal %s first."
 msgstr ""
 
 #. module: expense_cash_control
@@ -1774,7 +2462,10 @@ msgid "Signed Amount"
 msgstr ""
 
 #. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_cash_difference_reconciliation__source
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_expense_line__source
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_cash_difference_reconciliation_form
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_expense_line_search
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_cash_move_form
 msgid "Source"
 msgstr ""
@@ -1786,12 +2477,41 @@ msgid "Spent Today"
 msgstr ""
 
 #. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_cash_move_split_form
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
+msgid "Split"
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_cash_move.py:0
+msgid "Split %s"
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_cash_move_split_form
+msgid "Split Cash In / Out"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model,name:expense_cash_control.model_ecc_cash_move_split
+msgid "Split a Cash In / Out"
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_cash_move.py:0
+msgid "Split it in at least two parts."
+msgstr ""
+
+#. module: expense_cash_control
 #: model:ir.model.fields,field_description:expense_cash_control.field_pos_cash_move__statement_line_id
 msgid "Statement Line"
 msgstr ""
 
 #. module: expense_cash_control
 #: model:ir.model.fields,field_description:expense_cash_control.field_cash_difference_reconciliation__state
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_expense_line__state
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_express__state
 #: model:ir.model.fields,field_description:expense_cash_control.field_pos_cash_move__state
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_cash_difference_reconciliation_search
@@ -1809,8 +2529,19 @@ msgid ""
 msgstr ""
 
 #. module: expense_cash_control
+#: model:ir.model.fields,help:expense_cash_control.field_cash_difference_reconciliation__payment_method_id
+msgid "The POS payment method the difference was counted on"
+msgstr ""
+
+#. module: expense_cash_control
 #: model:ir.model.fields,help:expense_cash_control.field_cash_difference_reconciliation__session_id
 msgid "The POS session closed with this difference"
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
+msgid "The amount must be positive."
 msgstr ""
 
 #. module: expense_cash_control
@@ -1839,9 +2570,41 @@ msgid ""
 msgstr ""
 
 #. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
+msgid "The cash and card differences go in opposite directions (net"
+msgstr ""
+
+#. module: expense_cash_control
 #. odoo-python
 #: code:addons/expense_cash_control/models/pos_session.py:0
 msgid "The cash category \"%s\" has no account."
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,help:expense_cash_control.field_ecc_session_counted_cash__counted
+msgid "The cash that was really in the drawer when the session closed."
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
+msgid ""
+"The cashier did not type the cash really counted at closing (left at 0 or a "
+"typo): set it and the cash difference is posted again"
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_counted_cash_form
+msgid ""
+"The cashier did not type the cash really counted at closing (left it at 0, or a typo), so the\n"
+"                    difference was recorded as a cash loss. Enter the real counted cash: the cash difference is\n"
+"                    posted again from it (none when it matches the expected cash) and the drawer balance in the\n"
+"                    books becomes the real cash."
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/wizard/session_counted_cash.py:0
+msgid "The cashier forgot to type the counted cash"
 msgstr ""
 
 #. module: expense_cash_control
@@ -1855,12 +2618,25 @@ msgstr ""
 #. module: expense_cash_control
 #. odoo-python
 #: code:addons/expense_cash_control/models/cash_classification_mixin.py:0
+#: code:addons/expense_cash_control/models/pos_session.py:0
 msgid "The category \"%s\" has no account."
 msgstr ""
 
 #. module: expense_cash_control
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_cash_difference_reconciliation_form
 msgid "The correcting entry will be cancelled. Continue?"
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
+msgid "The counted cash can not be negative."
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
+msgid "The counted cash is already %s."
 msgstr ""
 
 #. module: expense_cash_control
@@ -1871,6 +2647,14 @@ msgstr ""
 #. module: expense_cash_control
 #: model:ir.model.fields,help:expense_cash_control.field_cash_difference_reconciliation__original_account_id
 msgid "The loss/gain account where the difference was originally posted"
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/wizard/session_counted_cash.py:0
+msgid ""
+"The next session %(name)s opened with %(cash)s: its opening is not changed. "
+"Check its opening difference after this correction."
 msgstr ""
 
 #. module: expense_cash_control
@@ -1885,15 +2669,45 @@ msgid "The partner \"%s\" has no payable/receivable account."
 msgstr ""
 
 #. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_cash_move.py:0
+msgid "The parts add up to %(total)s; the cash-out is %(amount)s."
+msgstr ""
+
+#. module: expense_cash_control
 #: model:ir.model.fields,help:expense_cash_control.field_cash_difference_reconciliation__original_move_line_id
 msgid "The specific journal entry line with the cash difference"
 msgstr ""
 
 #. module: expense_cash_control
+#: model:ir.model.fields.selection,name:expense_cash_control.selection__ecc_session_card_difference__difference_type__loss
+msgid "The terminal got less (paid in cash, recorded as card)"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields.selection,name:expense_cash_control.selection__ecc_session_card_difference__difference_type__gain
+msgid "The terminal got more (paid by card, recorded as cash)"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,help:expense_cash_control.field_expense_express__bill_outstanding_widget
+msgid ""
+"The vendor's open payments (POS cash-outs, owner payments, advances...) that"
+" can pay this bill."
+msgstr ""
+
+#. module: expense_cash_control
 #. odoo-javascript
 #: code:addons/expense_cash_control/static/src/dashboard/dashboard.xml:0
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_expense_line_search
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_expense_express_search
 msgid "This Month"
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/expense_express.py:0
+msgid "This bill does not belong to an expense."
 msgstr ""
 
 #. module: expense_cash_control
@@ -1915,7 +2729,9 @@ msgid "To Classify"
 msgstr ""
 
 #. module: expense_cash_control
+#: model:ir.model.fields.selection,name:expense_cash_control.selection__ecc_expense_line__payment_mode__to_pay
 #: model:ir.model.fields.selection,name:expense_cash_control.selection__expense_express__payment_mode__to_pay
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_expense_line_search
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_expense_express_search
 msgid "To Pay Later"
 msgstr ""
@@ -1935,6 +2751,7 @@ msgstr ""
 #. module: expense_cash_control
 #. odoo-javascript
 #: code:addons/expense_cash_control/static/src/dashboard/dashboard.xml:0
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_expense_line_search
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_expense_express_search
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_cash_move_search
 msgid "Today"
@@ -1942,6 +2759,8 @@ msgstr ""
 
 #. module: expense_cash_control
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_cash_difference_reconciliation_list
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_cash_move_split_form
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_expense_line_list
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_expense_express_list
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_cash_move_list
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
@@ -1960,6 +2779,11 @@ msgid "Total Cash Out"
 msgstr ""
 
 #. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_card_difference__total_after
+msgid "Total Difference After"
+msgstr ""
+
+#. module: expense_cash_control
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_expense_express_list
 msgid "Total Due"
 msgstr ""
@@ -1967,6 +2791,11 @@ msgstr ""
 #. module: expense_cash_control
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_category__expense_total
 msgid "Total Expenses"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_cash_move_split__total
+msgid "Total of the Parts"
 msgstr ""
 
 #. module: expense_cash_control
@@ -1996,7 +2825,9 @@ msgid "User"
 msgstr ""
 
 #. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_expense_line__partner_id
 #: model:ir.model.fields,field_description:expense_cash_control.field_expense_express__partner_id
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_expense_line_search
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_expense_express_search
 msgid "Vendor"
 msgstr ""
@@ -2027,8 +2858,25 @@ msgid "Website communication history"
 msgstr ""
 
 #. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_session_card_difference__difference_type
+msgid "What happened"
+msgstr ""
+
+#. module: expense_cash_control
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_expense_express_form
 msgid "What kind of expense?"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,help:expense_cash_control.field_pos_session__card_counted_total
+msgid ""
+"What was counted on the card terminal at closing (expected + card "
+"difference)."
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,help:expense_cash_control.field_ecc_session_late_expense__name
+msgid "What was paid, e.g. \"Vegetables - Abu Ali\"."
 msgstr ""
 
 #. module: expense_cash_control
@@ -2078,6 +2926,11 @@ msgid "With Receipt"
 msgstr ""
 
 #. module: expense_cash_control
+#: model:ir.model.fields,field_description:expense_cash_control.field_ecc_cash_move_split_line__wizard_id
+msgid "Wizard"
+msgstr ""
+
+#. module: expense_cash_control
 #. odoo-javascript
 #: code:addons/expense_cash_control/static/src/dashboard/dashboard.xml:0
 msgid "Yousif Shakir"
@@ -2096,13 +2949,38 @@ msgstr ""
 
 #. module: expense_cash_control
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
-msgid "difference(s) still need a category."
+msgid "difference(s) (cash or card) still need a category."
 msgstr ""
 
 #. module: expense_cash_control
 #. odoo-javascript
 #: code:addons/expense_cash_control/static/src/dashboard/dashboard.xml:0
 msgid "donialink.com"
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,help:expense_cash_control.field_ecc_session_card_difference__name
+msgid "e.g. \"Order 0042 paid by card, entered as cash\"."
+msgstr ""
+
+#. module: expense_cash_control
+#: model:ir.model.fields,help:expense_cash_control.field_ecc_session_counted_cash__name
+msgid "e.g. \"The cashier forgot to type the counted cash\"."
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_cash_move_split_form
+msgid "e.g. Drain repair"
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_card_difference_form
+msgid "e.g. Order 0042 paid by card, entered as cash"
+msgstr ""
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_counted_cash_form
+msgid "e.g. The cashier forgot to type the counted cash"
 msgstr ""
 
 #. module: expense_cash_control
@@ -2116,6 +2994,11 @@ msgid "e.g. Vegetables & Produce"
 msgstr ""
 
 #. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_ecc_session_late_expense_form
+msgid "e.g. Vegetables - Abu Ali"
+msgstr ""
+
+#. module: expense_cash_control
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_expense_express_form
 msgid "e.g. Vegetables from market"
 msgstr ""
@@ -2124,6 +3007,25 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/expense_cash_control/static/src/dashboard/dashboard.xml:0
 msgid "expense(s)"
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_cash_move.py:0
+msgid "in"
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_session.py:0
+msgid "not counted at closing"
+msgstr ""
+
+#. module: expense_cash_control
+#. odoo-python
+#: code:addons/expense_cash_control/models/pos_cash_move.py:0
+#: code:addons/expense_cash_control/models/pos_session.py:0
+msgid "out"
 msgstr ""
 
 #. module: expense_cash_control

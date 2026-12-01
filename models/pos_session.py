@@ -263,6 +263,50 @@ class PosSession(models.Model):
         return old, new
 
     # -------------------------------------------------------------------------
+    # Corrections after closing: counted cash typed wrong (e.g. forgotten, left at 0)
+    # -------------------------------------------------------------------------
+
+    def _ecc_correct_counted_cash(self, counted, reason=None):
+        """The cashier did not type the cash really counted at closing (left it at 0, or a typo), so Odoo
+        posted a false cash difference (the whole drawer as a loss). Set the real counted cash and post the
+        cash difference again from it: the old difference entry and its record go (a classified one is
+        reset first), the right one (or none) is posted and listed to classify. The drawer balance in the
+        books becomes the real counted cash; the owner's cash to collect follows."""
+        self.ensure_one()
+        self._ecc_check_can_correct()
+        currency = self.currency_id
+        if currency.compare_amounts(counted, 0.0) < 0:
+            raise UserError(_('The counted cash can not be negative.'))
+        before = self.cash_register_balance_end_real
+        if currency.compare_amounts(counted, before) == 0:
+            raise UserError(_('The counted cash is already %s.', currency.format(before)))
+        self.sudo().cash_register_balance_end_real = counted
+        old, new = self._ecc_redo_cash_difference()
+        self.message_post(body=_(
+            'Counted cash corrected after closing: %(before)s → %(after)s (%(reason)s). '
+            'Cash difference: %(old)s → %(new)s.',
+            before=currency.format(before), after=currency.format(counted),
+            reason=(reason or '').strip() or '-', old=currency.format(old), new=currency.format(new)))
+        return old, new
+
+    def _ecc_next_session(self):
+        """The session of the same POS opened after this one, if any."""
+        self.ensure_one()
+        return self.search([('config_id', '=', self.config_id.id), ('id', '>', self.id)], order='id', limit=1)
+
+    def action_open_counted_cash(self):
+        self.ensure_one()
+        self._ecc_check_can_correct()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': _('Correct Counted Cash'),
+            'res_model': 'ecc.session.counted.cash',
+            'view_mode': 'form',
+            'target': 'new',
+            'context': {'default_session_id': self.id},
+        }
+
+    # -------------------------------------------------------------------------
     # Corrections after closing: forgotten card difference
     # -------------------------------------------------------------------------
 

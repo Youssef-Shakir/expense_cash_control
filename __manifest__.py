@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Expenses & Cash Control',
-    'version': '18.0.2.4.0',
+    'version': '18.0.2.5.0',
     'category': 'Accounting/Expenses',
     'summary': 'Record expenses and bills, categorize POS cash in/out, reconcile cash differences and review closed sessions',
     'description': """
@@ -44,6 +44,7 @@ Developed by Yousif Shakir - Donialink | تطوير يوسف شاكر
         'views/cash_difference_views.xml',
         'wizard/session_late_expense_views.xml',
         'wizard/session_card_difference_views.xml',
+        'wizard/session_counted_cash_views.xml',
         'wizard/cash_move_split_views.xml',
         'views/pos_session_views.xml',
         'views/pos_config_views.xml',
