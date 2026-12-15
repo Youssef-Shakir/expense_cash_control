@@ -239,23 +239,45 @@ class PosCashMove(models.Model):
         return moves
 
     def action_remove_late_entry(self):
-        """Undo a forgotten expense added after closing: the expected cash and the difference come back."""
+        """Kept for existing callers: removing works for every cash move now."""
+        return self.action_remove_cash_move()
+
+    def action_remove_cash_move(self):
+        """Session review: remove a cash in / out that should not be there (recorded twice, typed by
+        mistake, or a forgotten expense added after closing that was wrong).
+
+        The money never left (or came into) the drawer, so the counted cash stays: the expected cash
+        comes back by the amount and the cash difference is posted again. Its journal entry goes, and a
+        classification is undone first (bill, owner box...). Only in a closed session that is not
+        marked reviewed yet, by an expense manager.
+        """
+        if not self.env.user.has_group('expense_cash_control.group_expense_manager'):
+            raise UserError(_('Only an expense manager can remove a cash in/out.'))
         for move in self:
-            if not move.late_entry:
-                raise UserError(_('Only cash-outs recorded after closing can be removed here.'))
             session = move.session_id
             session._ecc_check_can_correct()
+            if 'owner_move_ids' in move._fields and move.owner_move_ids:
+                raise UserError(_('"%s" was collected by an owner: undo that first.', move.name))
             amount = move.amount
+            currency = session.currency_id
             st_line = move.statement_line_id
             if move.state == 'classified':
                 move.action_reset()   # also undoes what the classification did (bill, owner box...)
             self._unreconcile_lines(st_line.line_ids)
-            session.message_post(body=_('Forgotten expense removed: %(name)s (%(amount)s).',
-                                        name=move.name, amount=session.currency_id.format(abs(amount))))
+            if move.late_entry:
+                body = _('Forgotten expense removed: %(name)s (%(amount)s).',
+                         name=move.name, amount=currency.format(abs(amount)))
+            else:
+                body = _('Cash %(kind)s removed in the review: %(name)s (%(amount)s), recorded by %(user)s on %(date)s.',
+                         kind=_('in') if amount > 0 else _('out'), name=move.name,
+                         amount=currency.format(abs(amount)), user=move.user_id.name or '-',
+                         date=fields.Datetime.to_string(move.create_date) if move.create_date else '-')
             move.sudo().unlink()
             st_line.sudo().unlink()
             session.sudo().cash_real_transaction -= amount
-            session._ecc_redo_cash_difference()
+            old, new = session._ecc_redo_cash_difference()
+            session.message_post(body=body + ' ' + _('Difference %(before)s → %(after)s.',
+                                                     before=currency.format(old), after=currency.format(new)))
         return True
 
     def write(self, vals):

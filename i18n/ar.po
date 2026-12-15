@@ -2686,3 +2686,38 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
 msgid "difference(s) (cash or card) still need a category."
 msgstr "فرق (نقد أو بطاقة) ما زالت تحتاج إلى تصنيف."
+
+#. module: expense_cash_control
+#: code:addons/expense_cash_control/models/pos_cash_move.py:0
+#, python-format
+msgid "Only an expense manager can remove a cash in/out."
+msgstr "فقط مدير المصروفات يمكنه حذف إيداع/صرف نقدي."
+
+#. module: expense_cash_control
+#: code:addons/expense_cash_control/models/pos_cash_move.py:0
+#, python-format
+msgid "\"%s\" was collected by an owner: undo that first."
+msgstr "\"%s\" تم استلامه من قبل المالك: ألغِ ذلك أولاً."
+
+#. module: expense_cash_control
+#: code:addons/expense_cash_control/models/pos_cash_move.py:0
+#, python-format
+msgid "Cash %(kind)s removed in the review: %(name)s (%(amount)s), recorded by %(user)s on %(date)s."
+msgstr "تم حذف %(kind)s نقدي في المراجعة: %(name)s (%(amount)s)، سجّله %(user)s في %(date)s."
+
+#. module: expense_cash_control
+#: code:addons/expense_cash_control/models/pos_cash_move.py:0
+#, python-format
+msgid "Difference %(before)s → %(after)s."
+msgstr "الفرق %(before)s ← %(after)s."
+
+#. module: expense_cash_control
+#: model_terms:ir.ui.view,arch_db:expense_cash_control.view_pos_session_cash_review_form
+msgid "Remove this cash in/out? Its journal entry is deleted, the expected cash and the difference are corrected again."
+msgstr "حذف هذا الإيداع/الصرف النقدي؟ سيتم حذف قيده المحاسبي وتصحيح النقد المتوقع والفرق مرة أخرى."
+
+#. module: expense_cash_control
+#: code:addons/expense_cash_control/models/pos_cash_move.py:0
+#, python-format
+msgid "in"
+msgstr "إيداع"

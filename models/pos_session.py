@@ -98,7 +98,14 @@ class PosSession(models.Model):
         StLine = self.env['account.bank.statement.line']
         last_id = StLine.search([], order='id desc', limit=1).id or 0
         result = super().try_cash_in_out(_type, amount, reason, extras)
-        new_lines = StLine.search([('id', '>', last_id), ('pos_session_id', 'in', self.ids)])
+        # Lines this call created, whatever session they went to: another module may record the
+        # cash move in a different session (donialink_pos_offline: sent for a closed session ->
+        # the open session of the same POS).
+        new_lines = StLine.search([
+            ('id', '>', last_id),
+            ('pos_session_id', '!=', False),
+            ('create_uid', '=', self.env.uid),
+        ])
         vals_list = []
         for st_line in new_lines:
             category = self._get_cash_category_from_extras(st_line.pos_session_id, extras)

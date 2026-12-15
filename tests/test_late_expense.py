@@ -165,3 +165,47 @@ class TestLateExpense(ExpenseCashCommon):
         wizard = self.env['ecc.session.counted.cash'].create({'session_id': session.id, 'counted': 100.0,
                                                                'name': 'forgot'})
         self.assertIn(following.name, wizard.next_session_warning)
+
+    # a cash-out recorded twice at the POS: the manager removes the extra one in the session review
+
+    def test_remove_duplicate_pos_cash_out(self):
+        session = self.env['pos.session'].create({'config_id': self.config.id, 'user_id': self.env.uid})
+        session.set_opening_control(100.0, '')
+        extras = {'translatedType': 'out', 'formattedAmount': '30'}
+        session.try_cash_in_out('out', 30.0, 'milk', extras)
+        session.try_cash_in_out('out', 30.0, 'milk', extras)   # the same cash-out sent twice
+        session.post_closing_cash_details(70.0)                # only 30 really left the drawer
+        session.close_session_from_ui()
+        self.assertEqual(session.state, 'closed')
+        self.assertAlmostEqual(session.cash_register_difference, 30.0, msg='the duplicate shows as a gain')
+        self.assertEqual(len(session.cash_move_ids), 2)
+
+        first, extra = session.cash_move_ids.sorted('id')
+        extra.category_id = self.category
+        extra.action_classify()
+        st_line = extra.statement_line_id
+        extra.action_remove_cash_move()
+
+        self.assertFalse(st_line.exists(), 'the statement line and its entry are gone')
+        self.assertEqual(session.cash_move_ids, first)
+        self.assertAlmostEqual(session.cash_register_balance_end, 70.0)
+        self.assertAlmostEqual(session.cash_register_balance_end_real, 70.0, msg='counted cash never changes')
+        self.assertAlmostEqual(session.cash_register_difference, 0.0)
+        self.assertFalse(self._cash_diffs(session), 'no difference left to classify')
+        self.assertIn('removed in the review', session.message_ids[0].body)
+
+    def test_remove_refused_when_reviewed_or_open(self):
+        session = self._closed_session(100.0, 100.0)
+        session.action_cash_review_done()
+        with self.assertRaises(UserError):
+            session.cash_move_ids.action_remove_cash_move()
+        session.action_cash_review_reopen()
+        session.cash_move_ids.action_remove_cash_move()
+        self.assertFalse(session.cash_move_ids)
+        self.assertAlmostEqual(session.cash_register_difference, 100.0)
+
+        open_session = self.env['pos.session'].create({'config_id': self.config.id, 'user_id': self.env.uid})
+        open_session.set_opening_control(0, '')
+        open_session.try_cash_in_out('out', 5.0, 'x', {'translatedType': 'out', 'formattedAmount': '5'})
+        with self.assertRaises(UserError):
+            open_session.cash_move_ids.action_remove_cash_move()
